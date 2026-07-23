@@ -3,13 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Orbital - Monster</title>
+    <title>Oliver</title>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Jiyath5516F/Minecraft-CSS@main/dist/minecraft-css-framework-v-1.0.0.css">
 </head>
 <body class="bg-primary" style="min-height:100vh; padding-bottom:32px;">
     <nav class="navbar" style="margin-top:-8px;">
-        <div class="navbar-brand">Orbital - Monster</div>
-        
+        <div class="navbar-brand">Oliver</div>
     </nav>
     <div class="container" style="margin-top:32px;">
         <div class="grid">
@@ -52,6 +51,11 @@
                                 <div class="col-3"><div style="background:#e67e22; padding:12px; text-align:center; border:3px solid #1e1e1f; box-shadow:inset 0 -6px 0 0 #ca6f1e, inset 3px 3px 0 #f39c12bf, inset -3px -9px 0 #d68910;">Dispenser 2: <strong><span id="disp2">0</span></strong></div></div>
                                 <div class="col-3"><div style="background:#f1c40f; padding:12px; text-align:center; border:3px solid #1e1e1f; box-shadow:inset 0 -6px 0 0 #d4ac0d, inset 3px 3px 0 #f9e154bf, inset -3px -9px 0 #d4ac0d; color:#000;">Dispenser 3: <strong><span id="disp3">0</span></strong></div></div>
                                 <div class="col-3"><div style="background:#27ae60; padding:12px; text-align:center; border:3px solid #1e1e1f; box-shadow:inset 0 -6px 0 0 #1e8449, inset 3px 3px 0 #2ecc71bf, inset -3px -9px 0 #1e8449;">Dispenser 4: <strong><span id="disp4">0</span></strong></div></div>
+                            </div>
+                        </div>
+                        <div style="margin-top:24px; text-align:center;">
+                            <div style="background:#2c3e50; padding:12px; border:3px solid #1e1e1f; box-shadow:inset 0 -6px 0 0 #1a252f, inset 3px 3px 0 #34495ebf, inset -3px -9px 0 #1a252f; color:#fff;">
+                                Projected Landing: <strong>X: <span id="actualX">0</span>, Z: <span id="actualZ">0</span></strong>
                             </div>
                         </div>
                     </div>
@@ -124,8 +128,17 @@
             for (let i = 1; i <= 4; i++) {
                 document.getElementById('disp' + i).textContent = "0";
             }
-            document.getElementById('disp' + activeX).textContent = format(wA);
-            document.getElementById('disp' + activeZ).textContent = format(wB);
+            let rA = Math.max(0, Math.round(wA));
+            let rB = Math.max(0, Math.round(wB));
+            document.getElementById('disp' + activeX).textContent = rA + "";
+            document.getElementById('disp' + activeZ).textContent = rB + "";
+            
+            let actDeltaX = (dA.ax * rA * rA + dA.bx * rA) + (dB.ax * rB * rB + dB.bx * rB);
+            let actDeltaZ = (dA.az * rA * rA + dA.bz * rA) + (dB.az * rB * rB + dB.bz * rB);
+            let actualX = startX + actDeltaX;
+            let actualZ = startZ + actDeltaZ;
+            document.getElementById('actualX').textContent = Math.round(actualX);
+            document.getElementById('actualZ').textContent = Math.round(actualZ);
         }
     </script>
 </body>
